@@ -26,6 +26,21 @@
 \textit{This document is not a substitute for a textbook or classroom instruction. It may contain errors and is intended to be used only to the extent that it is helpful to supplement students' learning experience.}
 \end{center}
 
+\section{RMS Values}
+Find the RMS value of $i(t) = 5\cos(\omega t + 10^\circ) + 10\cos(\omega t -60^\circ)$ mA.
+\subsection*{Solution}
+We can convert the current to a phasor: $\bm{I} = 5\angle 10^\circ + 10 \angle -60^\circ = 5\cos(10^\circ) + 10\cos(-60^\circ) + j[5\sin(10^\circ) + 10\sin(-60^\circ)] = 9.924-7.792j = 12.618 \angle -38.138^\circ$ mA. The RMS value is therefore $\frac{12.618}{\sqrt2} = 8.92$ mA.
+
+\section{RMS Values}
+Find the RMS value of $v(t) = 10 + 5.6\cos(384t) + 7.2\cos(900t + 23^\circ)$.
+\subsection*{Solution}
+The answer is simply the sum of the squares of the RMS values of each signal in the sum, or\\ $V_{rms} = \sqrt{10^2 + \frac{5.6^2}{2} + \frac{7.2^2}{2}} = 11.9$ V.
+
+\section{Average and Apparent Power and Power Factor}
+If a load of impedance $\bm{Z} = 20\angle 10^\circ \Omega$ is connected to a source of voltage $v(t) = 40\cos(\omega t)$ V, find the apparent power, power factor, and average power.
+\subsection*{Solution}
+The current is $\bm{I} = \frac{40\textrm{V}}{20\angle10^\circ \Omega} = 2\angle -10^\circ$ A. The apparent power is $S = \frac{V_mI_m}{2} = \frac{40\cdot2}{2} = 40$ VA. The power factor is $PF = \cos(\alpha_v - \alpha_i) = \cos(0 - (-10^\circ)) = 0.985$ (unitless). Finally, the average power is $P = \frac{V_mI_m}{2}\cos(\alpha_v - \alpha_i) = S\cdot PF = (40\textrm{VA})(0.985) = 39.39$ W. 
+
 \section{Complex Power in an RC Circuit}
 Find the average power, reactive power, apparent power, and power factor. Assume $f = 120$ Hz.\\ \\
 \begin{circuitikz}[american, cute inductors] \draw

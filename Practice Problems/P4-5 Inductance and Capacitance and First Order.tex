@@ -34,7 +34,7 @@ Find the total capacitance as seen from the source. \\ \\
 \subsection*{Solution}
 The two capacitors on the right can be combined in parallel: $500\textrm{pF} + 100\textrm{nF} = 100.5\textrm{nF}$. This can then be combined in series with the capacitor on the top: $\frac{1}{\frac{1}{100.5\textrm{nF}} + \frac{1}{10\textrm{uF}}} = 99.5 \textrm{nF}$. Finally, combining in parallel with the $22\textrm{nF}$ capacitor: $99.5\textrm{nF} + 22\textrm{nF} = 121.5\textrm{nF}$.
 
-\section*{Capacitor Charge Given Voltage}
+\section{Capacitor Charge Given Voltage}
 Find the total charge stored by the capacitors, $V_2$, and $V_3$. \\ \\
 \begin{circuitikz}[american, cute inductors] \draw
 (0, 0) to[battery] (0, 3) to[C, l=$12\mu\textrm{F}$, v=$2\textrm{V}$] (3, 3) to[C, l=$56\mu\textrm{F}$, v=$V_2$] (6, 3) to[C, l=$0.1\mu\textrm{F}$, v=$V_3$] (6, 0) to[short] (0, 0)
@@ -42,6 +42,33 @@ Find the total charge stored by the capacitors, $V_2$, and $V_3$. \\ \\
 \end{circuitikz}
 \subsection*{Solution}
 The charge on the leftmost capacitor can be found as $Q = CV = 12\mu\textrm{F}\cdot2\textrm{V} = 24\mu\textrm{C}$. Since the charge is the same across series capacitors, we can find immediately $V_2 = \frac{24\mu\textrm{C}}{56\mu\textrm{F}} = 428 \textrm{mV}$, and $V_3 = \frac{24\mu\textrm{C}}{0.1\mu\textrm{F}} = 240 \textrm{V}$.
+
+\section{RLC Circuit Steady-State Analysis}
+Assuming the circuit is at steady-state at time $t_0$, find $i_x(t_0^-)$, $i_x(t_0^+)$, and $i_x(\infty)$. \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[vsource=$5\textrm{V}$, invert] (0, 3) to[cute closing switch, l=$t_0$] (2, 3) to[R=$1\textrm{k}\Omega$] (4, 3) to[short] (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3) to[vsource=$3\textrm{V}$] (9, 0) -- (0, 0) (4, 0) to[C] (4, 3) (6, 0) to[R=$4\textrm{k}\Omega$, f<=$i_x$] (6, 3)
+;
+\end{circuitikz} \\ \\
+We will first redraw the circuit at $t = t_0^-$. At this time it is at steady-state: \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[vsource=$5\textrm{V}$, invert] (0, 3) to[open] (2, 3) to[R=$1\textrm{k}\Omega$] (4, 3) to[short] (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3) to[vsource=$3\textrm{V}$] (9, 0) -- (0, 0) (4, 0) to[open, v<=$v_c(t_0^-)$] (4, 3) (6, 0) to[R=$4\textrm{k}\Omega$, f<=$i_x(t_0^-)$] (6, 3)
+;
+\end{circuitikz} \\ \\
+Using Ohm's Law, $i_x(t_0^-) = \frac{3\textrm{V}}{6\textrm{k}\Omega} = 0.5$ mA. \\
+We can also find the voltage across the capacitor: $v_c(t_0^-) = 3\textrm{V}\frac{4}{4+2} = 2$ V. \\
+Next, we'll redraw the circuit at $t=t_0^+$. Note that the circuit is \textbf{not at steady state} at this time:
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[vsource=$5\textrm{V}$, invert] (0, 3) to[short, l=$t_0$] (2, 3) to[R=$1\textrm{k}\Omega$] (4, 3) to[short] (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3) to[vsource=$3\textrm{V}$] (9, 0) -- (0, 0) (4, 0) to[C, v^<=$2\textrm{V}$] (4, 3) (6, 0) to[R=$4\textrm{k}\Omega$, f<=$i_x(t_0^+)$] (6, 3)
+;
+\end{circuitikz} \\ \\
+Using Ohm's Law, $i_x(t_0^+) = \frac{2\textrm{V}}{4\textrm{k}\Omega} = 0.5$ mA. \\
+Finally, we'll redraw the circuit at $t=\infty$: \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[vsource=$5\textrm{V}$, invert] (0, 3) to[short, l=$t_0$] (2, 3) to[R=$1\textrm{k}\Omega$] (4, 3) to[short] (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3) to[vsource=$3\textrm{V}$] (9, 0) -- (0, 0) (4, 0) to[open] (4, 3) (6, 0) to[R=$5\textrm{k}\Omega$, f<=$i_x(\infty)$, v<=$v_x$] (6, 3)
+;
+\end{circuitikz} \\ \\
+Using Nodal Analysis, $\frac{5 - v_x}{1\textrm{k}} + \frac{3 - v_x}{2\textrm{k}} -\frac{v_x}{4\textrm{k}} = 0 \Rightarrow v_x = 3.714\textrm{V} \Rightarrow i_x(\infty) = \frac{3.714\textrm{V}}{4\textrm{k}\Omega} = 0.929$ mA.
+
 
 \section{RC Circuit Response}
 The switch is closed for a long time and then it is opened at $t=0$. Find (a) the equation of the voltage across the capacitor after the switch opens (b) the instantaneous voltage across the capacitor at $t = 5\textrm{ms}$, and (c) the time that it will take for the capacitor to be fully discharged. \\ \\
@@ -93,6 +120,31 @@ There is current flowing through the resistor, so $V_c(\infty) = 15\textrm{V}$.
 \\Now we can substitute the values we found into the first order response equation: \\
 $V_c(t) = (V_c(0^+) - V_c(\infty))e^{\frac{-t}{\tau}} + V_c(\infty) \Rightarrow V_c(t) = [ (0 - 15)e^\frac{-t}{5\textrm{ms}} + 15 ] \ \textrm{V} = [-15e^\frac{-t}{5\textrm{ms}} + 15 ] \ \textrm{V}$.
 
+\section{First-Order Response with Op Amps}
+We can redraw the circuit at $t=0^-$: \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[open] (0, 3) -- (3.5, 3) to[open, v=$v_c$] (5.5, 3) -- (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3)
+node[op amp, anchor=-] (OA) {} -- (9, 4) to[R=$30\textrm{k}\Omega$] (12, 4) -- (12, 2.51) (OA.out) -- ++(2, 0) to[open, v=$v_1$] (13.4, 0) node[ground] {} -- (0, 0);
+\draw (OA.+) -- (9, 0) (3, 0) to[R=$1\textrm{k}\Omega$] (3, 3); \draw (8.5, 3) to[open, v<=$v_1/A$] (8.5, 1);
+\end{circuitikz} \\ \\
+We can write the KVL equation $v_1 + v_1/A + 30\textrm{k}\Omega(0) = 0$, which gives $v_1(0^-) = 0$ V. Then, we can say that $v_c(0^-) = 1\textrm{k}\Omega(0) + v_1/A + 2\textrm{k}\Omega(0) = 0$ V.
+\\Next, we can redraw the circuit at $t=0^+$: \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[isource, invert, l=$5\mu\textrm{A}$] (0, 3) -- (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3)
+node[op amp, anchor=-] (OA) {} -- (9, 4) to[R=$30\textrm{k}\Omega$] (12, 4) -- (12, 2.51) (OA.out) -- ++(2, 0) to[open, v=$v_1$] (13.4, 0) node[ground] {} -- (0, 0);
+\draw (OA.+) -- (9, 0) (3, 0) to[R=$1\textrm{k}\Omega$, v<=$v_2$] (3, 3); \draw (8.5, 3) to[open, v<=$v_1/A$] (8.5, 1);
+\end{circuitikz} \\ \\
+We can now write the following nodal equations:
+$$-5\mu\textrm{A} - \frac{v_2}{1\textrm{k}} + \frac{(-v_1/A) - v_2}{2\textrm{k}} = 0$$
+$$\frac{v_2 - (-v_1/A)}{2\textrm{k}} + \frac{v_1 - (-v_1/A)}{30\textrm{k}} = 0$$
+Solving for $v_1$ with $A=89$, we get $v_1(0^+) = 44.5$ mV.
+\\To find the time constant, we will draw the circuit after $t=0$, with the independent source turned off and with a source across the terminals of the capacitor: \\ \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[open] (0, 3) -- (3.5, 3) to[esource, v_<=$V_s$, f=$I_s$] (5.5, 3) -- (6, 3) to[R=$2\textrm{k}\Omega$] (9, 3)
+node[op amp, anchor=-] (OA) {} -- (9, 4) to[R=$30\textrm{k}\Omega$] (12, 4) -- (12, 2.51) (OA.out) -- ++(2, 0) to[open, v=$v_1$] (13.4, 0) node[ground] {} -- (0, 0);
+\draw (OA.+) -- (9, 0) (3, 0) to[R=$1\textrm{k}\Omega$] (3, 3); \draw (8.5, 3) to[open, v<=$v_1/A$] (8.5, 1);
+\end{circuitikz} \\ \\
+We can write the KVL equation $v_1 + v_1/A + 30\textrm{k}I_s = 0$, which we can solve for $v_1 = \frac{-30\textrm{k}I_s}{1 + \frac{1}{A}}$. We can also write the KVL equation $V_s - 1\textrm{k}I_s + v_1/A - 2\textrm{k}I_s = 0$, which we can solve for $V_s = 3\textrm{k}I_s - \frac{v_1}{A}$. Substituting the first equation into the second, we get $V_s = 3\textrm{k}I_s - \frac{1}{A}\left[\frac{-30\textrm{k}I_s}{1 + \frac{1}{A}}\right]$. Then we can find $R_{th} = \frac{V_s}{I_s} = 3\textrm{k} + \frac{30\textrm{k}}{A + 1}$. Substituting $A = 89$, we get $R_{th} = 3.333\textrm{k}\Omega$. Finally, $\tau = RC = 3.333\textrm{k}\Omega\cdot10\mu\textrm{F} = 33.3$ ms.
 
 \newpage
 \section*{References}

@@ -25,11 +25,24 @@
 \textit{This document is not a substitute for a textbook or classroom instruction. It may contain errors and is intended to be used only to the extent that it is helpful to supplement students' learning experience.}
 \end{center}
 
+\section{Sinusoidal Function Parameters}
+For the function $v(t) = 8.5\cos(600t + 20^\circ)$ V, find the amplitude, angular frequency, frequency, period, and value at $t=1.5$ ms.
+\subsection*{Solution}
+The amplitude is 8.5 V. The angular frequency is $\omega=600$ rad/s. The frequency is $f = \frac{\omega}{2\pi} = \frac{600}{2\pi} = 95.493$ Hz. The period is $T = \frac{1}{f} = 10.47$ ms. The value at 1.5 ms is $8.5\cos(600 \frac{\textrm{rad}}{\textrm{s}}\cdot1.5\textrm{ms} + 20^\circ) = 8.5\cos((600\cdot1.5\cdot10^{-3} + 0.349066)\ \textrm{rad}) = 2.69$ V.
+
 \section{Sinusoidal Function Combinations}
 Given $x(t) = 4\cos(3t - 20^\circ)$ and $y(t) = 8\cos(3t + 60^\circ)$, simplify $x(t)y(t)$ to a single $\cos$ function.
 \subsection*{Solution}
 Let's convert both functions to phasors, taking $\omega = 3$. $\bm{X} = 4\angle -20^\circ$ and $\bm{Y} = 8\angle 60^\circ$. Therefore, the product is $4\cdot8\angle (-20 + 60)^\circ = 32\angle 40^\circ$. Converting back to a $\cos$ function, $x(t)y(t) = 32\cos(3t + 40^\circ)$.
 
+\section{Lead-Lag Relationships}
+(a) Find the angle by which $v(t) = 5\cos(180t + 60^\circ)$ V leads $i(t) = 3\cos(180t - 10^\circ)$ mA.
+\\(b) Find the angle by which $i(t) = 10\sin(500t + 120^\circ)$ mA lags $v(t) = 8\cos(500t + 55^\circ)$ V.
+\\(c) Find the angle by which $v(t) = 12\cos(120t + 10^\circ)$ V lags $i(t) = 3\cos(100t - 10^\circ)$ A.
+\subsection*{Solution}
+(a) The answer is $60^\circ - (-10^\circ) = 70^\circ$.
+\\(b) We need to convert the first signal to a cosine. Since $\sin(x) = \cos(x - 90^\circ)$, $i(t) = 10\cos(500t + 120^\circ - 90^\circ) = 10\cos(500t + 30^\circ)$. Therefore, $i(t)$ lags $v(t)$ by $55^\circ - 30^\circ = 25^\circ$.
+\\(c) This is a trick question. The signals have do not have the same frequency, so we cannot compare their phase.
 
 \section{Phasors}
 For the voltage $\bm{V} = 5\angle 30^\circ$ V, find $V(t)$ as a cosine function and find $V(1.893\textrm{s})$. Assume a frequency $f = 100$ Hz.

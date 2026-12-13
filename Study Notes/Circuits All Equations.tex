@@ -1,0 +1,150 @@
+\documentclass{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{fancyhdr}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{circuitikz}
+\usepackage{pgfplots}
+\usepackage{bm}
+\usepackage{amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{array}
+\usepackage[colorlinks=true, allcolors=blue]{hyperref}
+\title{EEGR2053 Equation Review Sheet\\  \large Supplemental Instruction}
+\author{Cooper McAllister}
+\date{Dec 5 2026}
+\begin{document}
+
+\maketitle
+
+\section*{Ohm's Law}
+$$V = IR$$
+\section*{Power}
+$$P = IV = I^2R = \frac{V^2}{R}$$
+$$p(t) = v(t)i(t)$$
+$$P_{avg} = 0 \textrm{ for capacitor or inductor}$$
+
+
+\section*{Impedance, Admittance}
+\begin{center}
+\begin{tabular}{ | m{5em} | m{9em} | m{5em} | } 
+ \hline
+ Resistor & \begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[R=$R$] (3, 0)
+;
+\end{circuitikz} & $\bm{Z_R} = R$ \\ 
+\hline
+ Inductor & \begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[inductor, l=$L$] (3, 0)
+;
+\end{circuitikz} & $\bm{Z_L} = j\omega L$ \\ 
+\hline
+ Capacitor & \begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[capacitor, l=$C$] (3, 0)
+;
+\end{circuitikz} & $\bm{Z_C} = \frac{1}{j\omega C}$ \\ 
+ \hline
+\end{tabular}
+
+$$\bm{Z} = R + Xj$$
+$$\bm{Z} \textrm{: Impedance (complex number, not a phasor), }\Omega$$
+$$R \textrm{: Resistance (real number), }\Omega$$
+$$X \textrm{: Reactance (real number), }\Omega$$
+$$\bm{Y} = \frac{1}{\bm{Z}} = G + jB$$
+$$\bm{Y} \textrm{: Admittance (complex number, not a phasor), }\Omega$$
+$$G \textrm{: Conductance (real number), }\Omega$$
+$$B \textrm{: Susceptance (real number), }\Omega$$
+\end{center}
+
+\section*{Frequency and RMS}
+$$\omega = 2\pi f$$
+$$V_{rms} = \frac{V_{m}}{\sqrt2}$$
+$$I_{rms} = \frac{I_{m}}{\sqrt2}$$
+
+\section*{Inductors and Capacitors}
+\begin{center}
+Inductor: $v=L\frac{di}{dt}$, short circuit in steady-state \\
+Capacitor: $i=C\frac{dv}{dt}$, open circuit in steady-state
+\\ \vspace{0.5cm}
+Energy Stored (probably won't need these):
+$$U = \frac{1}{2}Cv^2$$
+$$U = \frac{1}{2}Li^2$$
+
+\end{center}
+
+\section*{First-Order Response}
+$$m(t) = m(\infty) + (m(0^+) - m(\infty))e^{\frac{-t}{\tau}}$$
+$$\tau = R_{th}C$$
+$$\tau = \frac{L}{R_{th}}$$
+
+\section*{AC Power}
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\draw[line width=1.3pt,-stealth] (0, 0) -- (3, 2) node[anchor = south west] {$\bm{S}$};
+\draw (1.5, 1.4) node[]{$S$};
+\draw[line width=0.8pt,-stealth] (0, 0) -- (3, 0);
+\draw (1.5, -0.5) node[]{$P$};
+\draw[line width=0.8pt,-stealth] (3, 0) -- (3, 2);
+\draw (3.5, 1) node[]{$Q$};
+\draw (0.707,0) arc (0:33.69:0.707);
+\draw (0.7, 0.3) node[anchor = west]{$\alpha_v - \alpha_i$};
+\end{tikzpicture}
+\end{figure}
+$$\textrm{Complex Power [VA]: }\bm{S} = \bm{V_{rms}}(\bm{I_{rms}})^*$$
+$$PF = \cos(\alpha_v - \alpha_i) = \cos(\alpha_z)$$
+$$\textrm{if } \alpha_v - \alpha_i > 0\textrm{, PF is lagging, otherwise it is leading}$$
+$$\textrm{current leads in capacitor, lags in inductor}$$
+$$\textrm{Apparent Power [VA]: }S = V_{rms}I_{rms} = \frac{V_mI_m}{2}$$
+$$\textrm{Average Power [W]: }P = V_{rms}I_{rms}\cos(\alpha_v - \alpha_i) = S\cos(\alpha_v - \alpha_i) = \frac{V_{rms}^2}{|\bm{Z}|}\cos(\alpha_z)$$
+$$\textrm{Reactive Power [VAR]: }Q = V_{rms}I_{rms}\sin(\alpha_v - \alpha_i) = S\sin(\alpha_v - \alpha_i) = \frac{V_{rms}^2}{|\bm{Z}|}\sin(\alpha_z)$$
+
+\section*{Three Phase}
+$$\textrm{Y Connected: } V_L = \sqrt3V_P, I_L = I_P$$
+$$\Delta\textrm{ Connected: } V_L = V_P, I_L = \sqrt3I_P$$
+$$\textrm{Equivalent: } \bm{Z_\Delta} = 3\bm{Z_Y}\textrm{, same power}$$
+$$\textrm{If }\bm{Z}\textrm{ is constant and the configuration is changed, } P_\Delta = 3P_Y$$
+
+\section*{Transformers}
+\begin{circuitikz}[american] \draw
+(0, 0) node (Trans) [transformer core] {}
+(Trans.inner dot A1) node[circ] {}
+(Trans.inner dot B1) node[circ] {}
+(Trans.base) node[anchor=south] {$N_1:N_2$}
+;
+\draw
+(Trans.A1) to[short, f<=$\bm{I_1}$] ++(-1, 0) node[anchor=south] (SourceTop) {} (Trans.A2) to[short] ++(-1, 0) to[open, v<=$\bm{V_1}$] (SourceTop)
+(Trans.B1) to[short, f=$\bm{I_2}$] ++(1, 0) node[anchor=south] (LoadTop) {} (Trans.B2) to[short] ++(1, 0) to[generic, l_=$\bm{Z}$, v^<=$\bm{V_2}$] (LoadTop)
+;
+\end{circuitikz} \\ \\
+Equivalent: \\
+\begin{circuitikz}[american, cute inductors] \draw
+(0, 0) to[short, f=$\bm{I_1}$] (1, 0) to[short, f=$\bm{I_2}(\frac{N_2}{N_1})$] (3, 0) to[generic, l=$\bm{Z}(\frac{N1}{N2})^2$, v=$\bm{V_2}(\frac{N_1}{N_2})$] (3, -3) to[short] (0, -3) to[open, v<=$\bm{V_1}$] (0, 0)
+;
+\end{circuitikz}
+$$\frac{\bm{V_1}}{\bm{V_2}} = \frac{N_1}{N_2}, \quad N_1\bm{I_1} - N_2\bm{I_2} = 0$$
+
+\newpage
+\section*{Op Amps}
+Symbol:\\ \\
+\begin{circuitikz}[american] \draw
+(0, 0) node[op amp, noinv input up, anchor=-] (OA) {};
+\draw (OA.+) to[short, -o, f<_=$i {=} 0$] ++(-3, 0) to[open, v=$v^+$,] (-3, -2)
+(OA.-) to[short, -o, f<=$i {=} 0$] ++(-2, 0) to[open, v=$v^-$] (-2, -2)
+(OA.out) to[short, -o] ++(1, 0) to[open, v=$v_o {=} A(v^+ - v^-)$] ++(0, -2.5);
+\draw (-3, -2) to[short] (4, -2);
+\draw (0, -2) node[ground] {};
+\end{circuitikz} \\ \\
+Equivalent:\\ \\
+\begin{circuitikz}[american] \draw
+(0, 0) to[short] (5, 0) (3, 0) node[ground] {};
+\draw (4, 0) to[cV_=$v_o {=} A(v^+ - v^-)$, invert] (4, 3) to[short, -o] (5, 3)
+(1.5, 0) to[open, v<=$v^-$] (1.5, 2) to[short, o-] (3, 2)
+(0, 0) to[open, v<=$v^+$] (0, 3) to[short, o-] (3, 3);
+\end{circuitikz} \\ \\
+
+	
+\end{document}
